@@ -1,0 +1,162 @@
+{
+  "scikit_learn": "1.8.0",
+  "rows_raw": 119390,
+  "columns_raw": 32,
+  "raw_duplicate_rows": 31994,
+  "missing": {
+    "hotel": 0,
+    "market_segment": 0,
+    "deposit_type": 0,
+    "lead_time": 0,
+    "adults": 0,
+    "children": 4,
+    "babies": 0,
+    "stays_in_weekend_nights": 0,
+    "stays_in_week_nights": 0,
+    "required_car_parking_spaces": 0,
+    "previous_cancellations": 0,
+    "previous_bookings_not_canceled": 0,
+    "total_of_special_requests": 0
+  },
+  "features": [
+    "hotel",
+    "market_segment",
+    "deposit_type",
+    "lead_time",
+    "adults",
+    "children",
+    "babies",
+    "stays_in_weekend_nights",
+    "stays_in_week_nights",
+    "required_car_parking_spaces",
+    "previous_cancellations",
+    "previous_bookings_not_canceled",
+    "total_of_special_requests"
+  ],
+  "seed": 42,
+  "train_rows": 95515,
+  "test_rows": 23875,
+  "train_canceled": 35381,
+  "test_canceled": 8843,
+  "baseline": {
+    "accuracy": 0.6296125654450262,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "confusion_matrix": [
+      [
+        15032,
+        0
+      ],
+      [
+        8843,
+        0
+      ]
+    ]
+  },
+  "models": {
+    "Logistic Regression": {
+      "parameters": {
+        "classifier__C": 1,
+        "classifier__class_weight": "balanced"
+      },
+      "cv_train_f1": 0.7020489546726149,
+      "cv_validation_f1": 0.7006804561236946,
+      "cv_validation_f1_std": 0.007855709089159462,
+      "test": {
+        "accuracy": 0.7821151832460733,
+        "precision": 0.7049881770070938,
+        "recall": 0.7080176410720344,
+        "f1": 0.7064996614759648,
+        "roc_auc": 0.8480909955327989,
+        "confusion_matrix": [
+          [
+            12412,
+            2620
+          ],
+          [
+            2582,
+            6261
+          ]
+        ]
+      }
+    },
+    "Decision Tree": {
+      "parameters": {
+        "classifier__max_depth": 10,
+        "classifier__min_samples_leaf": 40
+      },
+      "cv_train_f1": 0.7180579143008096,
+      "cv_validation_f1": 0.7108107131511989,
+      "cv_validation_f1_std": 0.007495646135842083,
+      "test": {
+        "accuracy": 0.808628272251309,
+        "precision": 0.8078363583981562,
+        "recall": 0.6341739228768517,
+        "f1": 0.710547988596769,
+        "roc_auc": 0.8608786046663345,
+        "confusion_matrix": [
+          [
+            13698,
+            1334
+          ],
+          [
+            3235,
+            5608
+          ]
+        ]
+      }
+    },
+    "Random Forest": {
+      "parameters": {
+        "classifier__max_depth": 18,
+        "classifier__min_samples_leaf": 3
+      },
+      "cv_train_f1": 0.7426816264089057,
+      "cv_validation_f1": 0.7089523421670756,
+      "cv_validation_f1_std": 0.00450178520738756,
+      "test": {
+        "accuracy": 0.8117277486910994,
+        "precision": 0.8115505875609057,
+        "recall": 0.6403935316069207,
+        "f1": 0.7158839517097528,
+        "roc_auc": 0.8703473526144715,
+        "confusion_matrix": [
+          [
+            13717,
+            1315
+          ],
+          [
+            3180,
+            5663
+          ]
+        ]
+      }
+    }
+  },
+  "selected_model": "Decision Tree",
+  "deployment": {
+    "threshold": 0.2814287530189399,
+    "recall_target": 0.8,
+    "validation_recall": 0.8163138407619909,
+    "validation_precision": 0.5971673731003825,
+    "test": {
+      "accuracy": 0.7329842931937173,
+      "precision": 0.6032463186077643,
+      "recall": 0.8153341626144973,
+      "f1": 0.6934359220966578,
+      "roc_auc": 0.8608786046663345,
+      "confusion_matrix": [
+        [
+          10290,
+          4742
+        ],
+        [
+          1633,
+          7210
+        ]
+      ]
+    }
+  }
+}

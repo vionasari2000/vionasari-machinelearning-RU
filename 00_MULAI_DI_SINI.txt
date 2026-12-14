@@ -1,0 +1,38 @@
+# Panduan pengumpulan tugas Vio
+
+Yang dikumpulkan ke LMS adalah **satu PDF gabungan Part 2 dan Part 3**. Dua tautan yang perlu diisi adalah notebook Google Colab dan repositori GitHub. Screenshot aplikasi dan unduhan model sudah ada di PDF.
+
+| Keperluan | File yang dipakai |
+| --- | --- |
+| Buka notebook di Colab | [Part_2_Prediksi_Booking.ipynb](Part_2_Analisis_Model/Part_2_Prediksi_Booking.ipynb) |
+| Unggah lewat **Choose Files** di sel pertama Colab | [Part_2_Analisis_Model.zip](02_Paket_ZIP/Part_2_Analisis_Model.zip) |
+| Jalankan aplikasi di Windows | [Folder Part 3](Part_3_Aplikasi_Booking/) atau [ZIP Part 3](02_Paket_ZIP/Part_3_Aplikasi_Booking.zip) |
+| Isi tautan dan unggah ke LMS | [PDF gabungan](01_Pengumpulan/Laporan_Pengumpulan_Part_2_dan_Part_3.pdf) |
+| Edit isi laporan | [Versi Word](01_Pengumpulan/Laporan_Pengumpulan_Part_2_dan_Part_3.docx) |
+
+## 1. Part 2 di Google Colab
+
+1. Dari menu **File → Upload notebook**, buka file **.ipynb**. Setelah notebook terbuka, jalankan sel dari atas ke bawah.
+2. Saat sel pertama menampilkan **Choose Files**, pilih file **Part_2_Analisis_Model.zip**. Unggah ZIP secara utuh. Dataset dan kode pelatihan sudah ada di dalamnya.
+3. Setelah tabel evaluasi muncul, jalankan sel terakhir untuk mengunduh `model_booking_cancellation.joblib`.
+4. Simpan notebook beserta hasilnya. Klik **Share**, berikan akses **Viewer** kepada dosen atau pilih **Anyone with the link**, lalu salin URL notebook. [Panduan berbagi Google Drive](https://support.google.com/drive/answer/7166529?hl=en)
+
+## 2. Part 3 di komputer
+
+1. Buka folder Part 3 dan klik dua kali **jalankan-windows.bat**. Kalau memakai ZIP, ekstrak dulu seluruh isinya. Model siap pakai sudah ada di folder `model`.
+2. Biarkan terminal terbuka, lalu buka [localhost:8501](http://localhost:8501). Isi formulir dan klik **Prediksi pembatalan**. Aplikasi akan menampilkan status booking dan dua angka probabilitas.
+3. Kalau ingin memakai model yang baru dilatih di Colab, salin hasil unduhan ke folder `model` dengan nama `model_booking_cancellation.joblib`, lalu jalankan ulang aplikasi.
+
+Panduan terminal, syarat Python, dan cara mengunggah file aplikasi ada di [README Part 3](Part_3_Aplikasi_Booking/README.md).
+
+## 3. GitHub dan pengumpulan ke LMS
+
+1. Buat repositori GitHub untuk Part 3. Unggah `app.py`, `booking.py`, `requirements.txt`, `jalankan-windows.bat`, dan folder `model`. Setelah commit, salin URL repositori dan pastikan dosen punya akses. [Panduan unggah file di GitHub](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)
+2. Isi **URL Colab di halaman 3** dan **URL GitHub di halaman 4** PDF gabungan. Halaman 5 memuat hasil prediksi di localhost. Halaman 6 memuat bukti unduhan model.
+3. Simpan PDF, buka ulang untuk memeriksa kedua tautan, lalu unggah PDF tersebut ke LMS.
+
+## Asal data dan kaitannya dengan materi
+
+Proyek memakai `hotel_bookings.csv` dari ZIP Part 2 yang sudah diberikan. [Materi awal](03_Referensi/Materi_Awal_CRISP_DM.pdf) menyebut dataset **Hotel Booking Demand** dari Kaggle. File yang disertakan berisi **119.390 reservasi dan 32 kolom**. Dataset aslinya diterbitkan oleh Antonio, de Almeida, dan Nunes pada 2019. [Dataset di Kaggle](https://www.kaggle.com/datasets/jessemostipak/hotel-booking-demand) · [Artikel sumber data](https://pubmed.ncbi.nlm.nih.gov/30581903/)
+
+Topik pembatalan reservasi, alur CRISP-DM, pembagian data sekitar 80:20, dan target mendeteksi lebih dari 80% pembatalan mengikuti materi awal. Materi merencanakan Random Forest dan antarmuka Vue.js. Hasil perbandingan di Part 2 memilih **Decision Tree** berdasarkan F1 validasi. Part 3 memakai model itu di Streamlit sesuai paket aplikasi yang diberikan. Angka pada laporan berasal dari evaluasi ulang. Pada ambang aplikasi, recall uji mencapai **81,53%** dengan akurasi **73,30%**. Rincian perbandingan ada di [README Part 2](Part_2_Analisis_Model/README.md).
